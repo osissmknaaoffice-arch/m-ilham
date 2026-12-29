@@ -5,11 +5,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Portfolio M. Ilham, S.Kom. - Web Developer & Educator berpengalaman dalam pengembangan Laravel, PHP, MySQL, JavaScript, Bootstrap, dan Tailwind CSS.">
-    <meta name="keywords" content="M. Ilham, Web Developer, Educator, Laravel, PHP, Tailwind CSS, Full-Stack Developer">
-    <meta name="author" content="M. Ilham">
+        content="Portfolio Ainur Ridlo, S.Kom. - Web Developer & Educator berpengalaman dalam pengembangan Laravel, PHP, MySQL, JavaScript, Bootstrap, dan Tailwind CSS.">
+    <meta name="keywords"
+        content="Ainur Ridlo, Web Developer, Educator, Laravel, PHP, Tailwind CSS, Full-Stack Developer">
+    <meta name="author" content="Ainur Ridlo">
 
-    <title>{{ $profile->full_name ?? 'Muhammad Ilham' }} — {{ $profile->title ?? 'Web Developer & Desainer' }}
+    <title>{{ $profile->full_name ?? 'Ainur Ridlo, S.Kom.' }} — {{ $profile->title ?? 'Web Developer & Educator' }}
     </title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
@@ -33,11 +34,12 @@
             <div class="flex items-center justify-between h-20">
                 <!-- Logo & Subtitle -->
                 <a href="#home" class="flex items-center gap-3 group">
-                    <img src="{{ asset('assets/images/logo.png') }}" alt="Logo {{ $profile->full_name ?? 'M. Ilham' }}"
+                    <img src="{{ asset('assets/images/logo.png') }}"
+                        alt="Logo {{ $profile->full_name ?? 'Ainur Ridlo' }}"
                         class="w-9 h-9 object-contain group-hover:scale-105 transition-transform">
                     <div>
                         <span
-                            class="block text-lg font-bold text-white tracking-tight leading-snug group-hover:text-emerald-300 transition-colors">{{ $profile->full_name ?? 'M. Ilham' }}</span>
+                            class="block text-lg font-bold text-white tracking-tight leading-snug group-hover:text-emerald-300 transition-colors">{{ $profile->full_name ?? 'Ainur Ridlo' }}</span>
                         <span
                             class="block text-xs font-medium text-emerald-300/80 tracking-wide">{{ $profile->title ?? 'Web Developer & Educator' }}</span>
                     </div>
@@ -107,11 +109,11 @@
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-end">
                 <!-- Left: Hero Text & CTAs -->
-                <div class="lg:col-span-7 space-y-6 pb-8 pt-4">
+                <div class="lg:col-span-7 space-y-6 pb-12 sm:pb-16 lg:pb-20 pt-4">
                     @php
-                        $fullName = $profile->full_name ?? 'M. Ilham, S.Kom.';
+                        $fullName = $profile->full_name ?? 'Ainur Ridlo, S.Kom.';
                         $commaPos = strpos($fullName, ',');
                         if ($commaPos !== false) {
                             $nameMain = trim(substr($fullName, 0, $commaPos));
@@ -176,7 +178,7 @@
                         <!-- GitHub -->
                         @if (!empty($profile->github_url))
                             <a href="{{ $profile->github_url }}" target="_blank" rel="noopener noreferrer"
-                                aria-label="GitHub {{ $profile->full_name ?? 'M. Ilham' }}"
+                                aria-label="GitHub {{ $profile->full_name ?? 'Ainur Ridlo' }}"
                                 class="text-slate-300 hover:text-white hover:scale-110 transition-transform">
                                 <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
                                     <path fill-rule="evenodd" clip-rule="evenodd"
@@ -188,7 +190,7 @@
                         <!-- LinkedIn -->
                         @if (!empty($profile->linkedin_url))
                             <a href="{{ $profile->linkedin_url }}" target="_blank" rel="noopener noreferrer"
-                                aria-label="LinkedIn {{ $profile->full_name ?? 'M. Ilham' }}"
+                                aria-label="LinkedIn {{ $profile->full_name ?? 'Ainur Ridlo' }}"
                                 class="text-slate-300 hover:text-white hover:scale-110 transition-transform">
                                 <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
                                     <path
@@ -200,7 +202,7 @@
                         <!-- YouTube -->
                         @if (!empty($profile->youtube_url))
                             <a href="{{ $profile->youtube_url }}" target="_blank" rel="noopener noreferrer"
-                                aria-label="YouTube {{ $profile->full_name ?? 'M. Ilham' }}"
+                                aria-label="YouTube {{ $profile->full_name ?? 'Ainur Ridlo' }}"
                                 class="text-slate-300 hover:text-white hover:scale-110 transition-transform">
                                 <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
                                     <path
@@ -212,7 +214,7 @@
                         <!-- WhatsApp -->
                         @if (!empty($profile->whatsapp_url))
                             <a href="{{ $profile->whatsapp_url }}" target="_blank" rel="noopener noreferrer"
-                                aria-label="WhatsApp {{ $profile->full_name ?? 'M. Ilham' }}"
+                                aria-label="WhatsApp {{ $profile->full_name ?? 'Ainur Ridlo' }}"
                                 class="text-slate-300 hover:text-white hover:scale-110 transition-transform">
                                 <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
                                     <path
@@ -223,14 +225,12 @@
                     </div>
                 </div>
 
-                <!-- Right: Profile Photo -->
-                @if ($profile && $profile->avatar_url)
-                    <div
-                        class="lg:col-span-5 w-full min-w-0 flex justify-center lg:justify-end items-center bg-transparent rounded-none shadow-none lg:-translate-y-20">
-                        <img src="{{ $profile->avatar_url }}" alt="{{ $profile->full_name ?? 'Profile Photo' }}"
-                            class="block w-full h-auto max-w-full max-h-[350px] sm:max-h-[420px] lg:max-h-[470px] xl:max-h-[510px] object-contain object-center rounded-none shadow-none select-none transition-transform duration-500 hover:scale-[1.01]">
-                    </div>
-                @endif
+                <!-- Right: Profile Photo (100% Frameless & Seamlessly Integrated at Bottom Edge) -->
+                <div
+                    class="lg:col-span-5 flex justify-center lg:justify-end items-end self-end relative overflow-visible">
+                    <img src="{{ $profile->avatar_url }}" alt="{{ $profile->full_name ?? 'Ainur Ridlo, S.Kom.' }}"
+                        class="w-auto h-[350px] sm:h-[420px] lg:h-[470px] xl:h-[510px] max-w-none object-contain object-bottom select-none block transition-transform duration-500 hover:scale-[1.01]">
+                </div>
             </div>
         </div>
     </section>
@@ -449,7 +449,7 @@
                         <div>
                             <h3
                                 class="text-base font-bold text-slate-900 mb-1.5 line-clamp-1 group-hover:text-emerald-700 transition-colors">
-                                Sistem Informasi KKN MEME
+                                Sistem Informasi KKN STAINAA
                             </h3>
                             <p class="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-2">
                                 Sistem informasi untuk mengelola kegiatan Kuliah Kerja Nyata.
@@ -485,6 +485,147 @@
                     </div>
                 </div>
 
+                <!-- Card 2: SPMB Sianta -->
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative overflow-hidden aspect-video bg-slate-100">
+                        <img src="{{ asset('assets/images/project-spmb.jpg') }}" alt="SPMB Sianta"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3
+                                class="text-base font-bold text-slate-900 mb-1.5 line-clamp-1 group-hover:text-emerald-700 transition-colors">
+                                SPMB Sianta
+                            </h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-2">
+                                Sistem penerimaan mahasiswa baru dengan fitur manajemen siswa, guru, jurusan, dan
+                                rombel.
+                            </p>
+                            <!-- Tech badges -->
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span
+                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Laravel</span>
+                                <span
+                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">MySQL</span>
+                                <span
+                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Tailwind</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                            <button type="button" data-title="SPMB Sianta"
+                                data-desc="Sistem penerimaan mahasiswa baru komprehensif dengan alur seleksi berkas, ujian CBT, verifikasi dokumen, dan plotting rombel jurusan."
+                                data-img="{{ asset('assets/images/project-spmb.jpg') }}"
+                                class="btn-demo flex-1 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold py-2 px-3 rounded-lg text-center transition-colors cursor-pointer">
+                                Lihat Demo
+                            </button>
+                            <a href="https://github.com/Ridlo218" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center justify-center gap-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold py-2 px-3 rounded-lg transition-colors">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                                </svg>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Minimarket Laravel 12 -->
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative overflow-hidden aspect-video bg-slate-100">
+                        <img src="{{ asset('assets/images/project-minimarket.svg') }}" alt="Minimarket Laravel 12"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3
+                                class="text-base font-bold text-slate-900 mb-1.5 line-clamp-1 group-hover:text-emerald-700 transition-colors">
+                                Minimarket Laravel 12
+                            </h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-2">
+                                Aplikasi minimarket dengan fitur stok, penjualan dan laporan.
+                            </p>
+                            <!-- Tech badges -->
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span
+                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Laravel</span>
+                                <span
+                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Bootstrap</span>
+                                <span
+                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">JavaScript</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                            <button type="button" data-title="Minimarket Laravel 12"
+                                data-desc="Sistem Point of Sale (POS) modern berbasis Laravel 12 dengan scanner barcode, manajemen stok real-time, pencatatan kasir, dan laporan laba rugi."
+                                data-img="{{ asset('assets/images/project-minimarket.svg') }}"
+                                class="btn-demo flex-1 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold py-2 px-3 rounded-lg text-center transition-colors cursor-pointer">
+                                Lihat Demo
+                            </button>
+                            <a href="https://github.com/Ridlo218" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center justify-center gap-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold py-2 px-3 rounded-lg transition-colors">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                                </svg>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Website Pesantren -->
+                <div
+                    class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+                    <div class="relative overflow-hidden aspect-video bg-slate-100">
+                        <img src="{{ asset('assets/images/project-pesantren.svg') }}" alt="Website Pesantren"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3
+                                class="text-base font-bold text-slate-900 mb-1.5 line-clamp-1 group-hover:text-emerald-700 transition-colors">
+                                Website Pesantren
+                            </h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-2">
+                                Website resmi pondok pesantren dengan struktur lengkap.
+                            </p>
+                            <!-- Tech badges -->
+                            <div class="flex flex-wrap gap-1.5 mb-5">
+                                <span
+                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Laravel</span>
+                                <span
+                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Tailwind</span>
+                                <span
+                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Alpine.js</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                            <button type="button" data-title="Website Pesantren"
+                                data-desc="Portal profil interaktif Pondok Pesantren Nurul Abror Al-Robbaniyin dengan portal santri, pendaftaran santri baru, dan galeri kajian kitab kuning."
+                                data-img="{{ asset('assets/images/project-pesantren.svg') }}"
+                                class="btn-demo flex-1 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold py-2 px-3 rounded-lg text-center transition-colors cursor-pointer">
+                                Lihat Demo
+                            </button>
+                            <a href="https://github.com/Ridlo218" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center justify-center gap-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold py-2 px-3 rounded-lg transition-colors">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                                </svg>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -519,6 +660,24 @@
                             <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Pengembangan aplikasi berbasis
                                 web.</p>
                         </div>
+
+                        <!-- Item 2 -->
+                        <div class="relative">
+                            <span
+                                class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-emerald-600 ring-4 ring-emerald-100"></span>
+                            <span class="block text-xs font-semibold text-slate-400">2022 – 2025</span>
+                            <h4 class="text-xs font-bold text-slate-900 mt-0.5">Sekretaris Pondok Pesantren</h4>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Nurul Abror Al-Robbaniyin</p>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="relative">
+                            <span
+                                class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-emerald-600 ring-4 ring-emerald-100"></span>
+                            <span class="block text-xs font-semibold text-slate-400">2022 – 2025</span>
+                            <h4 class="text-xs font-bold text-slate-900 mt-0.5">Tenaga Pengajar</h4>
+                            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Divisi Tahfidzul Qur'an</p>
+                        </div>
                     </div>
 
                     <a href="#contact"
@@ -548,8 +707,8 @@
                         <div class="relative">
                             <span
                                 class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-emerald-600 ring-4 ring-emerald-100"></span>
-                            <h4 class="text-xs font-bold text-slate-900">Madrasah Ibtidaiyah</h4>
-                            <p class="text-xs text-slate-600 mt-0.5">Al - Madinah Fathul Ulum</p>
+                            <h4 class="text-xs font-bold text-slate-900">S1 — Ilmu Komputer</h4>
+                            <p class="text-xs text-slate-600 mt-0.5">STAI Nurul Abror Al-Robbaniyin</p>
                             <span class="block text-[11px] text-slate-400 mt-0.5">2017 – 2021</span>
                         </div>
                     </div>
@@ -566,6 +725,30 @@
                                         d="M5 13l4 4L19 7" />
                                 </svg>
                                 <span>Laravel Developer</span>
+                            </li>
+                            <li class="flex items-center gap-2 text-xs text-slate-700">
+                                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                <span>Web Programming</span>
+                            </li>
+                            <li class="flex items-center gap-2 text-xs text-slate-700">
+                                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                <span>UI/UX Design (Basic)</span>
+                            </li>
+                            <li class="flex items-center gap-2 text-xs text-slate-700">
+                                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                <span>Digital Marketing (Basic)</span>
                             </li>
                         </ul>
                     </div>
@@ -606,6 +789,82 @@
                             </div>
                         </div>
 
+                        <!-- PHP -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>PHP</span>
+                                <span class="text-emerald-700">88%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                <div class="bg-emerald-600 h-1.5 rounded-full w-[88%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- JavaScript -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>JavaScript</span>
+                                <span class="text-emerald-700">82%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                <div class="bg-emerald-600 h-1.5 rounded-full w-[82%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- MySQL -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>MySQL</span>
+                                <span class="text-emerald-700">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                <div class="bg-emerald-600 h-1.5 rounded-full w-[85%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- Bootstrap / Tailwind -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>Bootstrap / Tailwind</span>
+                                <span class="text-emerald-700">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                <div class="bg-emerald-600 h-1.5 rounded-full w-[90%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- Git & GitHub -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>Git & GitHub</span>
+                                <span class="text-emerald-700">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                <div class="bg-emerald-600 h-1.5 rounded-full w-[85%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- VS Code -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>VS Code</span>
+                                <span class="text-emerald-700">95%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                <div class="bg-emerald-600 h-1.5 rounded-full w-[95%]"></div>
+                            </div>
+                        </div>
+
+                        <!-- Linux / Hosting -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>Linux / Hosting</span>
+                                <span class="text-emerald-700">78%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                <div class="bg-emerald-600 h-1.5 rounded-full w-[78%]"></div>
+                            </div>
+                        </div>
                     </div>
 
                     <a href="#projects"
@@ -652,6 +911,39 @@
                             </div>
                         </div>
 
+                        <!-- Article 2 -->
+                        <div class="flex items-start gap-3 group cursor-pointer">
+                            <div
+                                class="w-12 h-12 rounded-lg overflow-hidden bg-slate-900 shrink-0 border border-slate-200">
+                                <img src="{{ asset('assets/images/note-tailwind.svg') }}"
+                                    alt="Menggunakan Tailwind CSS di Laravel 12"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                            </div>
+                            <div>
+                                <h4
+                                    class="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug line-clamp-2">
+                                    Menggunakan Tailwind CSS di Laravel 12
+                                </h4>
+                                <span class="block text-[11px] text-slate-400 mt-1">3 Mei 2025</span>
+                            </div>
+                        </div>
+
+                        <!-- Article 3 -->
+                        <div class="flex items-start gap-3 group cursor-pointer">
+                            <div
+                                class="w-12 h-12 rounded-lg overflow-hidden bg-slate-900 shrink-0 border border-slate-200">
+                                <img src="{{ asset('assets/images/note-api.svg') }}"
+                                    alt="Membuat REST API Menggunakan Laravel"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform">
+                            </div>
+                            <div>
+                                <h4
+                                    class="text-xs font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug line-clamp-2">
+                                    Membuat REST API Menggunakan Laravel
+                                </h4>
+                                <span class="block text-[11px] text-slate-400 mt-1">20 Apr 2025</span>
+                            </div>
+                        </div>
                     </div>
 
                     <a href="#notes"
@@ -805,7 +1097,7 @@
                 <!-- Brand / Logo -->
                 <div class="flex items-center gap-3">
                     <img src="{{ asset('assets/images/logo.png') }}"
-                        alt="Logo {{ $profile->full_name ?? 'M. Ilham' }}" class="w-8 h-8 object-contain">
+                        alt="Logo {{ $profile->full_name ?? 'Ainur Ridlo' }}" class="w-8 h-8 object-contain">
                     <div>
                         <span class="block text-base font-bold text-white tracking-tight">{{ $nameMain }}
                             @if ($degree)
@@ -813,7 +1105,7 @@
                             @endif
                         </span>
                         <span
-                            class="block text-xs font-medium text-emerald-300/80">{{ $profile->title ?? 'Web Developer & Desainer' }}</span>
+                            class="block text-xs font-medium text-emerald-300/80">{{ $profile->title ?? 'Web Developer & Educator' }}</span>
                     </div>
                 </div>
 
@@ -869,7 +1161,7 @@
             <!-- Copyright -->
             <div class="pt-6 text-center lg:text-right">
                 <p class="text-xs text-emerald-400/60">
-                    &copy; {{ date('Y') }} {{ $profile->full_name ?? 'M. Ilham' }}. All rights reserved.
+                    &copy; {{ date('Y') }} {{ $profile->full_name ?? 'Ainur Ridlo' }}. All rights reserved.
                 </p>
             </div>
         </div>
