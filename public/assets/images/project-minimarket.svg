@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="600" height="338" fill="url(#bgGrad)" />
+  
+  <!-- Header Bar -->
+  <rect x="0" y="0" width="600" height="42" fill="#0b1329" />
+  <circle cx="24" cy="21" r="5" fill="#ef4444" />
+  <circle cx="40" cy="21" r="5" fill="#f59e0b" />
+  <circle cx="56" cy="21" r="5" fill="#10b981" />
+  <text x="80" y="25" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Minimarket POS v12.0</text>
+  <rect x="220" y="10" width="180" height="22" rx="4" fill="#1e293b" />
+  <text x="232" y="25" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10">🔍 Scan barcode / cari produk...</text>
+  <text x="510" y="25" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="600">● Kasir 01 Aktif</text>
+  
+  <!-- Categories -->
+  <g transform="translate(20, 52)">
+    <rect x="0" y="0" width="68" height="22" rx="4" fill="#059669" />
+    <text x="14" y="15" fill="#ffffff" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Semua</text>
+    
+    <rect x="76" y="0" width="70" height="22" rx="4" fill="#334155" />
+    <text x="88" y="15" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Sembako</text>
+    
+    <rect x="154" y="0" width="68" height="22" rx="4" fill="#334155" />
+    <text x="168" y="15" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Minuman</text>
+    
+    <rect x="230" y="0" width="68" height="22" rx="4" fill="#334155" />
+    <text x="246" y="15" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Snack</text>
+
+    <rect x="306" y="0" width="72" height="22" rx="4" fill="#334155" />
+    <text x="320" y="15" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="10">Kebersihan</text>
+  </g>
+  
+  <!-- Product Grid (Left 390px) -->
+  <!-- Product 1 -->
+  <g transform="translate(20, 86)">
+    <rect width="115" height="110" rx="8" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
+    <rect x="8" y="8" width="99" height="52" rx="4" fill="#334155" />
+    <text x="46" y="38" fill="#10b981" font-size="20">🌾</text>
+    <text x="10" y="74" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Beras Rojolele 5kg</text>
+    <text x="10" y="90" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Rp 72.500</text>
+    <text x="10" y="102" fill="#64748b" font-family="system-ui, sans-serif" font-size="8">Stok: 42 sak</text>
+  </g>
+  
+  <!-- Product 2 -->
+  <g transform="translate(150, 86)">
+    <rect width="115" height="110" rx="8" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
+    <rect x="8" y="8" width="99" height="52" rx="4" fill="#334155" />
+    <text x="46" y="38" fill="#f59e0b" font-size="20">🌻</text>
+    <text x="10" y="74" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Minyak Goreng 2L</text>
+    <text x="10" y="90" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Rp 34.000</text>
+    <text x="10" y="102" fill="#64748b" font-family="system-ui, sans-serif" font-size="8">Stok: 120 pouch</text>
+  </g>
+
+  <!-- Product 3 -->
+  <g transform="translate(280, 86)">
+    <rect width="115" height="110" rx="8" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
+    <rect x="8" y="8" width="99" height="52" rx="4" fill="#334155" />
+    <text x="46" y="38" fill="#38bdf8" font-size="20">🥛</text>
+    <text x="10" y="74" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Susu UHT Full Cream</text>
+    <text x="10" y="90" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Rp 18.500</text>
+    <text x="10" y="102" fill="#64748b" font-family="system-ui, sans-serif" font-size="8">Stok: 85 kotak</text>
+  </g>
+
+  <!-- Product 4 -->
+  <g transform="translate(20, 208)">
+    <rect width="115" height="110" rx="8" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
+    <rect x="8" y="8" width="99" height="52" rx="4" fill="#334155" />
+    <text x="46" y="38" fill="#fbbf24" font-size="20">☕</text>
+    <text x="10" y="74" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Kopi Robusta 250g</text>
+    <text x="10" y="90" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Rp 26.000</text>
+    <text x="10" y="102" fill="#64748b" font-family="system-ui, sans-serif" font-size="8">Stok: 54 pcs</text>
+  </g>
+
+  <!-- Product 5 -->
+  <g transform="translate(150, 208)">
+    <rect width="115" height="110" rx="8" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
+    <rect x="8" y="8" width="99" height="52" rx="4" fill="#334155" />
+    <text x="46" y="38" fill="#ec4899" font-size="20">🧼</text>
+    <text x="10" y="74" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Sabun Cair Botol 450ml</text>
+    <text x="10" y="90" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Rp 22.000</text>
+    <text x="10" y="102" fill="#64748b" font-family="system-ui, sans-serif" font-size="8">Stok: 31 botol</text>
+  </g>
+
+  <!-- Product 6 -->
+  <g transform="translate(280, 208)">
+    <rect width="115" height="110" rx="8" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
+    <rect x="8" y="8" width="99" height="52" rx="4" fill="#334155" />
+    <text x="46" y="38" fill="#a855f7" font-size="20">🍪</text>
+    <text x="10" y="74" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Biskuit Cokelat Kaleng</text>
+    <text x="10" y="90" fill="#10b981" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Rp 38.000</text>
+    <text x="10" y="102" fill="#64748b" font-family="system-ui, sans-serif" font-size="8">Stok: 19 kaleng</text>
+  </g>
+
+  <!-- Cart / Checkout Pane (Right 175px) -->
+  <g transform="translate(410, 52)">
+    <rect width="170" height="266" rx="8" fill="#0b1329" stroke="#1e293b" stroke-width="1" />
+    <text x="16" y="24" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Struk Transaksi</text>
+    <text x="16" y="38" fill="#64748b" font-family="system-ui, sans-serif" font-size="9">No: #TRX-20261018-09</text>
+    <line x1="16" y1="46" x2="154" y2="46" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,3" />
+
+    <!-- Cart items -->
+    <text x="16" y="64" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="9" font-weight="600">Beras Rojolele 5kg</text>
+    <text x="16" y="76" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="8">1 x Rp 72.500</text>
+    <text x="110" y="76" fill="#10b981" font-family="system-ui, sans-serif" font-size="9" font-weight="700">72.500</text>
+
+    <text x="16" y="96" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="9" font-weight="600">Minyak Goreng 2L</text>
+    <text x="16" y="108" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="8">2 x Rp 34.000</text>
+    <text x="110" y="108" fill="#10b981" font-family="system-ui, sans-serif" font-size="9" font-weight="700">68.000</text>
+
+    <text x="16" y="128" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="9" font-weight="600">Susu UHT Full Cream</text>
+    <text x="16" y="140" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="8">1 x Rp 18.500</text>
+    <text x="110" y="140" fill="#10b981" font-family="system-ui, sans-serif" font-size="9" font-weight="700">18.500</text>
+
+    <line x1="16" y1="156" x2="154" y2="156" stroke="#1e293b" stroke-width="1" />
+
+    <!-- Totals -->
+    <text x="16" y="172" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">Subtotal (4 item)</text>
+    <text x="108" y="172" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="9">Rp 159.000</text>
+
+    <text x="16" y="188" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">PPN 11%</text>
+    <text x="115" y="188" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="9">Termasuk</text>
+
+    <rect x="12" y="198" width="146" height="28" rx="4" fill="#022c22" stroke="#059669" stroke-width="1" />
+    <text x="20" y="216" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="10">Total: </text>
+    <text x="65" y="217" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="800">Rp 159.000</text>
+
+    <!-- Pay button -->
+    <rect x="12" y="232" width="146" height="26" rx="5" fill="url(#primaryGrad)" />
+    <text x="46" y="249" fill="#ffffff" font-family="system-ui, sans-serif" font-size="10" font-weight="700">BAYAR [F12] ➔</text>
+  </g>
+</svg>
