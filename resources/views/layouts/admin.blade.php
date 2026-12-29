@@ -137,7 +137,7 @@
                         </svg>
                         <span>Keluar</span>
                     </button>
-                    <a href="{{ route('home') }}" target="_blank"
+                    <a href="{{ route('index') }}" target="_blank"
                         class="text-xs text-emerald-300/70 hover:text-emerald-200 flex items-center gap-1 transition-colors"
                         title="Lihat Website">
                         <span>Web</span>
@@ -230,7 +230,7 @@
                             <a href="{{ route('admin.profile') }}"
                                 class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Profil
                                 & Hero</a>
-                            <a href="{{ route('home') }}" target="_blank"
+                            <a href="{{ route('index') }}" target="_blank"
                                 class="block px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Buka
                                 Halaman Portofolio</a>
                             <div class="border-t border-slate-100 my-1"></div>
