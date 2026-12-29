@@ -118,7 +118,7 @@
 
         <!-- Back to Website -->
         <div class="text-center mt-6">
-            <a href="{{ route('home') }}"
+            <a href="{{ route('index') }}"
                 class="text-xs font-semibold text-emerald-300/80 hover:text-white transition-colors inline-flex items-center gap-1.5">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
