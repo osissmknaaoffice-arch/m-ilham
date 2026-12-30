@@ -244,6 +244,44 @@
                 will-change: auto;
             }
         }
+
+        @keyframes searchIconPulse {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            50% {
+                transform: scale(1.16) rotate(-8deg);
+            }
+        }
+
+        @keyframes searchShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-4px);
+            }
+
+            75% {
+                transform: translateX(4px);
+            }
+        }
+
+        .search-box.is-focused .search-icon {
+            color: #059669;
+            animation: searchIconPulse 1.6s ease-in-out infinite;
+        }
+
+        .search-box.is-empty-result {
+            animation: searchShake 0.32s ease-in-out;
+            border-color: #f59e0b;
+        }
     </style>
 </head>
 
@@ -1053,10 +1091,21 @@
                     </button>
                 </div>
 
-                <div class="relative w-full md:w-64">
-                    <input type="search" id="projectSearchInput" placeholder="Cari proyek atau fitur..."
+                <div id="projectSearchBox"
+                    class="search-box w-full md:w-72 flex items-center gap-2.5 px-3 py-2 rounded-lg bg-white border border-slate-300 shadow-xs focus-within:border-emerald-600 focus-within:ring-2 focus-within:ring-emerald-600/20 transition-all">
+                    <svg width="16" height="16"
+                        class="search-icon w-4 h-4 text-slate-400 shrink-0 transition-colors" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text" id="projectSearchInput" placeholder="Cari proyek atau fitur..."
                         aria-label="Cari proyek"
-                        class="w-full text-xs pl-3.5 pr-8 py-2 rounded-lg bg-white border border-slate-200 text-slate-800 placeholder-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600 transition-colors">
+                        class="w-full text-xs bg-transparent text-slate-800 placeholder-slate-500 focus:outline-none">
+                    <button type="button" id="clearSearchBtn" aria-label="Hapus pencarian"
+                        class="hidden text-slate-400 hover:text-slate-700 text-xs font-bold px-1 rounded cursor-pointer transition-colors">
+                        ✕
+                    </button>
                 </div>
             </div>
 
@@ -2130,6 +2179,22 @@
 
             if (searchInput) {
                 searchInput.addEventListener('input', applyProjectFilters);
+            }
+
+            const searchBox = document.getElementById('projectSearchBox');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+            if (searchInput && searchBox) {
+                searchInput.addEventListener('focus', () => searchBox.classList.add('is-focused'));
+                searchInput.addEventListener('blur', () => searchBox.classList.remove('is-focused'));
+            }
+
+            if (clearSearchBtn && searchInput) {
+                clearSearchBtn.addEventListener('click', () => {
+                    searchInput.value = '';
+                    searchInput.dispatchEvent(new Event('input'));
+                    searchInput.focus();
+                });
             }
 
             const resetAllFilters = () => {
