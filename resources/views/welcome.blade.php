@@ -1062,6 +1062,9 @@
                         </span>
                         <span
                             class="block text-xs font-medium text-emerald-300/80">{{ $profile->title ?? 'Web Developer & Educator' }}</span>
+                        <p class="text-[11px] text-emerald-200/65 mt-0.5 leading-snug">
+                            Laravel · PHP · MySQL · Tailwind CSS
+                        </p>
                     </div>
                 </div>
 
