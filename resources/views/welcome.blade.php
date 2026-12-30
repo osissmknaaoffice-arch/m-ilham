@@ -604,7 +604,7 @@
                     </button>
                     <button type="button" data-filter="Edukasi"
                         class="project-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-emerald-300 hover:text-emerald-700 transition-colors cursor-pointer">
-                        Kampus &amp; Pesantren
+                        Sekolah &amp; Pesantren
                     </button>
                 </div>
 
@@ -617,40 +617,44 @@
 
             <!-- Responsive Cards Grid: menyesuaikan jumlah proyek yang tampil -->
             <div id="projectsGrid" class="grid grid-cols-1 gap-6">
-                <!-- Card 1: Sistem Informasi KKN STAINAA -->
+                <!-- Card 1: SINOPSIS OSIS SMKNAA -->
                 <div data-tags="Laravel MySQL Bootstrap Edukasi"
                     class="project-card bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
                     <div class="relative overflow-hidden aspect-video bg-slate-100">
-                        <img src="{{ asset('assets/images/project-kkn.jpg') }}" alt="Sistem Informasi KKN STAINAA"
+                        <img src="{{ asset('assets/images/project-sinopsis.png') }}"
+                            alt="Sistem Pengelola Data OSIS SMKNAA"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
                             <h3
                                 class="text-base font-bold text-slate-900 mb-1.5 line-clamp-1 group-hover:text-emerald-700 transition-colors">
-                                Sistem Informasi KKN STAINAA
+                                Sistem Pengelola Data OSIS SMKNAA
                             </h3>
                             <p class="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-2">
-                                Sistem informasi untuk mengelola kegiatan Kuliah Kerja Nyata.
+                                Sistem informasi untuk mengelola Data OSIS SMK Nurul Abrpr Al - Robbaniyin.
                             </p>
                             <div class="flex flex-wrap gap-1.5 mb-5">
                                 <span
-                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Laravel</span>
+                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Laravel
+                                    12</span>
                                 <span
                                     class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">MySQL</span>
                                 <span
-                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Bootstrap</span>
+                                    class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">Bootstrap
+                                    5</span>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
-                            <button type="button" data-title="Sistem Informasi KKN STAINAA"
+                            <button type="button" data-title="Sistem Pengelola Data OSIS SMKNAA"
                                 data-desc="Sistem informasi untuk mengelola pendaftaran, penempatan kelompok, logbook, dan evaluasi kegiatan Kuliah Kerja Nyata mahasiswa."
-                                data-img="{{ asset('assets/images/project-kkn.jpg') }}"
+                                data-img="{{ asset('assets/images/project-sinopsis.png') }}"
                                 class="btn-demo flex-1 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold py-2 px-3 rounded-lg text-center transition-colors cursor-pointer">
                                 Lihat Demo
                             </button>
-                            <a href="https://github.com/Ridlo218" target="_blank" rel="noopener noreferrer"
+                            <a href="https://github.com/osissmknaaoffice-arch" target="_blank"
+                                rel="noopener noreferrer"
                                 class="flex items-center justify-center gap-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold py-2 px-3 rounded-lg transition-colors">
                                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                                     <path fill-rule="evenodd" clip-rule="evenodd"
