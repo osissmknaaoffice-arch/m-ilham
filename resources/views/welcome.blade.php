@@ -97,11 +97,181 @@
                 animation: none;
             }
         }
+
+        @keyframes heroScanSweep {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.65;
+            }
+
+            80% {
+                opacity: 0.65;
+            }
+
+            100% {
+                transform: translateY(320%);
+                opacity: 0;
+            }
+        }
+
+        @keyframes heroHoloFlash {
+            0% {
+                filter: hue-rotate(0deg) brightness(1);
+            }
+
+            40% {
+                filter: hue-rotate(18deg) brightness(1.16);
+            }
+
+            100% {
+                filter: hue-rotate(0deg) brightness(1);
+            }
+        }
+
+        .hero-scanline {
+            background: linear-gradient(to bottom,
+                    transparent 0%,
+                    rgba(52, 211, 153, 0.08) 45%,
+                    rgba(110, 231, 183, 0.28) 50%,
+                    rgba(52, 211, 153, 0.08) 55%,
+                    transparent 100%);
+            animation: heroScanSweep 4.2s linear infinite;
+        }
+
+        .hero-holo-flash {
+            animation: heroHoloFlash 0.35s ease-out;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .hero-scanline,
+            .hero-holo-flash {
+                animation: none;
+            }
+        }
+
+        @keyframes stackMarqueeLeft {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes stackMarqueeRight {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .stack-marquee-mask {
+            mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        }
+
+        .stack-track-left {
+            display: flex;
+            width: max-content;
+            animation: stackMarqueeLeft 26s linear infinite;
+        }
+
+        .stack-track-right {
+            display: flex;
+            width: max-content;
+            animation: stackMarqueeRight 30s linear infinite;
+        }
+
+        .stack-marquee-wrap:hover .stack-track-left,
+        .stack-marquee-wrap:hover .stack-track-right,
+        .stack-marquee-wrap:focus-within .stack-track-left,
+        .stack-marquee-wrap:focus-within .stack-track-right {
+            animation-play-state: paused;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .stack-track-left,
+            .stack-track-right {
+                animation: none;
+                flex-wrap: wrap;
+                width: 100%;
+            }
+        }
+
+        .section-reveal {
+            opacity: 0;
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .section-reveal[data-reveal="up"] {
+            transform: translateY(44px);
+        }
+
+        .section-reveal[data-reveal="left"] {
+            transform: translateX(-44px);
+        }
+
+        .section-reveal[data-reveal="right"] {
+            transform: translateX(44px);
+        }
+
+        .section-reveal[data-reveal="zoom"] {
+            transform: scale(0.95) translateY(20px);
+        }
+
+        .section-reveal.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .section-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+                will-change: auto;
+            }
+        }
     </style>
 </head>
 
 <body
     class="bg-white text-slate-800 font-sans antialiased overflow-x-clip selection:bg-emerald-600 selection:text-white">
+
+    <!-- Welcome Toast (5 Detik) -->
+    <div id="welcomeToast" role="status" aria-live="polite"
+        class="fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] sm:w-96 rounded-2xl bg-[#062419] text-white border border-emerald-500/40 shadow-2xl shadow-emerald-950/60 overflow-hidden transition-all duration-500 ease-out opacity-0 translate-y-4 pointer-events-none">
+        <div class="p-4 flex items-start gap-3">
+            <span class="mt-1 w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold text-emerald-300 tracking-wide">Selamat Datang</p>
+                <p class="text-xs sm:text-sm text-slate-100 mt-0.5 leading-relaxed">
+                    Halo! Terima kasih sudah berkunjung ke portofolio <span
+                        class="font-semibold text-white">{{ $profile->full_name ?? 'M. Ilham' }}</span>.
+                </p>
+            </div>
+            <button type="button" id="closeWelcomeToast" aria-label="Tutup pesan selamat datang"
+                class="text-emerald-300/70 hover:text-white text-sm font-bold px-1.5 py-0.5 rounded-md hover:bg-emerald-900/60 transition-colors cursor-pointer">
+                ✕
+            </button>
+        </div>
+        <!-- Progress bar 5 detik -->
+        <div class="h-1 w-full bg-emerald-950">
+            <div id="welcomeToastBar" class="h-full bg-emerald-400 w-full"></div>
+        </div>
+    </div>
 
     <!-- 1. Header / Navbar (Sticky) -->
     <header
@@ -301,24 +471,43 @@
                     <div id="heroPhotoStage"
                         class="hero-float-active relative w-full max-w-[440px] xl:max-w-[470px] flex flex-col items-center justify-end group cursor-pointer select-none"
                         role="button" tabindex="0"
-                        aria-label="Klik untuk mengganti mode gerakan foto profil {{ $profile->full_name ?? 'M. Ilham,' }}">
+                        aria-label="Klik untuk mengganti mode interaktif foto profil {{ $profile->full_name ?? 'M. Ilham,' }}">
                         <!-- Cincin cahaya lembut berdenyut -->
                         <div id="heroPhotoAura"
                             class="hero-aura-active w-72 h-72 xl:w-80 xl:h-80 rounded-full bg-emerald-500/20 blur-2xl absolute bottom-8 pointer-events-none transition-all duration-300 group-hover:bg-emerald-400/30">
                         </div>
-                        <!-- Bingkai menyatu dengan latar #062419 -->
-                        <div
-                            class="relative w-full rounded-t-[2.25rem] border-t border-x border-emerald-400/20 bg-gradient-to-b from-emerald-500/10 via-emerald-950/20 to-[#062419] pt-3 px-2 shadow-2xl shadow-black/40 transition-colors duration-300 group-hover:border-emerald-400/40">
+
+                        <!-- Bingkai menyatu dengan latar #062419 + aksen sudut futuristik -->
+                        <div id="heroFrameBox"
+                            class="relative w-full rounded-t-[2.25rem] border-t border-x border-emerald-400/20 bg-gradient-to-b from-emerald-500/10 via-emerald-950/20 to-[#062419] pt-3 px-2 shadow-2xl shadow-black/40 transition-all duration-300 group-hover:border-emerald-400/50 overflow-hidden">
+
+                            <!-- Aksen sudut HUD -->
+                            <span
+                                class="pointer-events-none absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-emerald-400/60 rounded-tl-md transition-all duration-300 group-hover:w-6 group-hover:h-6 group-hover:border-emerald-300"></span>
+                            <span
+                                class="pointer-events-none absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-emerald-400/60 rounded-tr-md transition-all duration-300 group-hover:w-6 group-hover:h-6 group-hover:border-emerald-300"></span>
+
+                            <!-- Sorotan kursor (spotlight) di dalam bingkai -->
+                            <div id="heroCursorGlow"
+                                class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
+                                style="background: radial-gradient(circle at 50% 35%, rgba(52, 211, 153, 0.22), transparent 62%);">
+                            </div>
+
+                            <!-- Garis scanline halus -->
+                            <div id="heroScanOverlay"
+                                class="hero-scanline pointer-events-none absolute inset-x-0 top-0 h-28 z-10">
+                            </div>
+
                             <img id="heroAvatarImg" src="{{ $profile->avatar_url }}"
                                 alt="{{ $profile->full_name ?? 'M. Ilham,' }}"
-                                class="hero-photo-mask w-full max-w-full h-[450px] xl:h-[490px] object-cover object-top rounded-t-[1.85rem] block transition-transform duration-300 ease-out will-change-transform">
+                                class="hero-photo-mask relative z-0 w-full max-w-full h-[450px] xl:h-[490px] object-cover object-top rounded-t-[1.85rem] block transition-transform duration-300 ease-out will-change-transform">
                         </div>
 
                         <!-- Pill status interaktif saat diklik -->
                         <div id="heroMotionBadge"
                             class="mb-5 -mt-3 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#083022]/95 border border-emerald-400/35 text-emerald-200 text-xs font-medium shadow-lg backdrop-blur-sm transition-all duration-300">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                            <span id="heroMotionLabel">Gerak Santai · Klik</span>
+                            <span id="heroMotionLabel">HUD Scan · Klik</span>
                         </div>
                     </div>
                 </div>
@@ -327,7 +516,7 @@
     </section>
 
     <!-- 3. Tentang Saya & Tech Stack (Background Putih) -->
-    <section id="about" class="bg-white py-16 lg:py-24 border-b border-slate-100">
+    <section id="about" data-reveal="left" class="bg-white py-16 lg:py-24 border-b border-slate-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
                 <!-- Left: Tentang Saya -->
@@ -377,7 +566,7 @@
                     @endif
                 </div>
 
-                <!-- Right: Tech Stack Card (Responsif 2 kolom di HP, 4 kolom di sm+) -->
+                <!-- Right: Tech Stack Card -->
                 <div class="lg:col-span-5">
                     <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-8 shadow-sm">
                         <div class="flex items-center justify-between pb-5 border-b border-slate-100">
@@ -393,148 +582,404 @@
                             </div>
                             <span id="selectedSkillBadge"
                                 class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 transition-all duration-200">
-                                8 Tools
+                                11 Tools
                             </span>
                         </div>
 
-                        <!-- 8 Skill Icons Grid (2 cols Mobile, 4 cols sm+) -->
-                        <div id="techStackGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-6">
-                            <!-- 1. Laravel -->
-                            <button type="button" data-skill="Laravel"
-                                data-desc="Framework utama untuk membangun aplikasi web terstruktur, REST API, dan sistem informasi akademik/instansi."
-                                data-filter="Laravel"
-                                class="tech-item flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-xl border border-transparent hover:border-red-200 hover:bg-red-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group text-center cursor-pointer">
-                                <div
-                                    class="tech-icon w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center p-2 mb-2 group-hover:-translate-y-2 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-200">
-                                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#FF2D20"
-                                        stroke-width="1.8" stroke-linejoin="round">
-                                        <path d="M3 7l6-3.5 6 3.5v7L9 17.5 3 14V7z" />
-                                        <path d="M9 10.5l6-3.5 6 3.5v7l-6 3.5-6-3.5v-7z" />
-                                        <path d="M9 10.5v7M15 14l6-3.5" />
-                                    </svg>
-                                </div>
-                                <span
-                                    class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 group-hover:translate-y-0.5 transition-all duration-200">Laravel</span>
-                            </button>
+                        <!-- 11 Skill Icons Marquee (Baris 1 ke kiri, Baris 2 ke kanan) -->
+                        <div id="techStackGrid"
+                            class="stack-marquee-wrap stack-marquee-mask overflow-hidden pt-5 space-y-3">
+                            <!-- Baris 1: Geser ke kiri (Laravel, PHP, MySQL, JavaScript, Node.js, React x2) -->
+                            <div class="stack-track-left gap-3">
+                                <!-- Set A -->
+                                <div class="flex items-center gap-3 shrink-0">
+                                    <button type="button" data-skill="Laravel"
+                                        data-desc="Framework utama untuk membangun aplikasi web terstruktur, REST API, dan sistem informasi akademik/instansi."
+                                        data-filter="Laravel"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-red-200 hover:bg-red-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#FF2D20"
+                                                stroke-width="1.8" stroke-linejoin="round">
+                                                <path d="M3 7l6-3.5 6 3.5v7L9 17.5 3 14V7z" />
+                                                <path d="M9 10.5l6-3.5 6 3.5v7l-6 3.5-6-3.5v-7z" />
+                                                <path d="M9 10.5v7M15 14l6-3.5" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">Laravel</span>
+                                    </button>
 
-                            <!-- 2. PHP -->
-                            <button type="button" data-skill="PHP"
-                                data-desc="Bahasa server-side untuk logika bisnis, autentikasi, pemrosesan form, dan integrasi database."
-                                data-filter="Laravel"
-                                class="tech-item flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-xl border border-transparent hover:border-indigo-200 hover:bg-indigo-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group text-center cursor-pointer">
-                                <div
-                                    class="tech-icon w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center p-2 mb-2 group-hover:-translate-y-2 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-200">
-                                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#777BB4">
-                                        <ellipse cx="12" cy="12" rx="10.5" ry="6.2" />
-                                        <text x="12" y="14.4" text-anchor="middle" fill="#FFFFFF" font-size="7.2"
-                                            font-weight="800" font-family="sans-serif"
-                                            letter-spacing="0.4">PHP</text>
-                                    </svg>
-                                </div>
-                                <span
-                                    class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 group-hover:translate-y-0.5 transition-all duration-200">PHP</span>
-                            </button>
+                                    <button type="button" data-skill="PHP"
+                                        data-desc="Bahasa server-side untuk logika bisnis, autentikasi, pemrosesan form, dan integrasi database."
+                                        data-filter="Laravel"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-indigo-200 hover:bg-indigo-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#777BB4">
+                                                <ellipse cx="12" cy="12" rx="10.5"
+                                                    ry="6.2" />
+                                                <text x="12" y="14.4" text-anchor="middle" fill="#FFFFFF"
+                                                    font-size="7.2" font-weight="800" font-family="sans-serif"
+                                                    letter-spacing="0.4">PHP</text>
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">PHP</span>
+                                    </button>
 
-                            <!-- 3. MySQL -->
-                            <button type="button" data-skill="MySQL"
-                                data-desc="Database relasional untuk perancangan skema data, relasi tabel, indexing, dan laporan terstruktur."
-                                data-filter="Laravel"
-                                class="tech-item flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-xl border border-transparent hover:border-sky-200 hover:bg-sky-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group text-center cursor-pointer">
-                                <div
-                                    class="tech-icon w-12 h-12 rounded-xl bg-sky-50 flex items-center justify-center p-2 mb-2 group-hover:-translate-y-2 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-200">
-                                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="#00758F"
-                                        stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                                        <ellipse cx="12" cy="6" rx="7.5" ry="3" />
-                                        <path d="M4.5 6v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6" />
-                                        <path d="M4.5 12v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6" />
-                                    </svg>
-                                </div>
-                                <span
-                                    class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 group-hover:translate-y-0.5 transition-all duration-200">MySQL</span>
-                            </button>
+                                    <button type="button" data-skill="MySQL"
+                                        data-desc="Database relasional untuk perancangan skema data, relasi tabel, indexing, dan laporan terstruktur."
+                                        data-filter="Laravel"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-sky-200 hover:bg-sky-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-sky-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#00758F"
+                                                stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                                <ellipse cx="12" cy="6" rx="7.5"
+                                                    ry="3" />
+                                                <path d="M4.5 6v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6" />
+                                                <path d="M4.5 12v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">MySQL</span>
+                                    </button>
 
-                            <!-- 4. JavaScript -->
-                            <button type="button" data-skill="JavaScript"
-                                data-desc="Interaktivitas antarmuka, validasi sisi klien, permintaan AJAX/API, dan manipulasi DOM responsif."
-                                data-filter="All"
-                                class="tech-item flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-xl border border-transparent hover:border-yellow-200 hover:bg-yellow-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group text-center cursor-pointer">
-                                <div
-                                    class="tech-icon w-12 h-12 rounded-xl bg-yellow-50 flex items-center justify-center p-2 mb-2 group-hover:-translate-y-2 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-200">
-                                    <div
-                                        class="w-7 h-7 bg-[#F7DF1E] rounded text-slate-900 font-extrabold text-xs flex items-center justify-center">
-                                        JS
-                                    </div>
-                                </div>
-                                <span
-                                    class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 group-hover:translate-y-0.5 transition-all duration-200">JavaScript</span>
-                            </button>
+                                    <button type="button" data-skill="JavaScript"
+                                        data-desc="Interaktivitas antarmuka, validasi sisi klien, permintaan AJAX/API, dan manipulasi DOM responsif."
+                                        data-filter="All"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-yellow-200 hover:bg-yellow-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-yellow-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <div
+                                                class="w-5 h-5 bg-[#F7DF1E] rounded text-slate-900 font-extrabold text-[10px] flex items-center justify-center">
+                                                JS
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">JavaScript</span>
+                                    </button>
 
-                            <!-- 5. Bootstrap -->
-                            <button type="button" data-skill="Bootstrap"
-                                data-desc="Komponen UI siap pakai dan layout grid untuk pengembangan dashboard serta aplikasi internal yang cepat."
-                                data-filter="Bootstrap"
-                                class="tech-item flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-xl border border-transparent hover:border-purple-200 hover:bg-purple-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group text-center cursor-pointer">
-                                <div
-                                    class="tech-icon w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center p-2 mb-2 group-hover:-translate-y-2 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-200">
-                                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#7952B3">
-                                        <rect x="3" y="3" width="18" height="18" rx="4" />
-                                        <text x="12" y="15.5" text-anchor="middle" fill="#FFFFFF" font-size="11"
-                                            font-weight="800" font-family="sans-serif">B</text>
-                                    </svg>
-                                </div>
-                                <span
-                                    class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 group-hover:translate-y-0.5 transition-all duration-200">Bootstrap</span>
-                            </button>
+                                    <button type="button" data-skill="Node.js"
+                                        data-desc="Runtime JavaScript di sisi server untuk membangun API cepat, layanan backend, dan tooling aplikasi modern."
+                                        data-filter="All"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-green-200 hover:bg-green-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#339933"
+                                                stroke-width="1.9" stroke-linejoin="round">
+                                                <path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4L12 2.5z" />
+                                                <text x="12" y="14.6" text-anchor="middle" fill="#339933"
+                                                    stroke="none" font-size="6.8" font-weight="800"
+                                                    font-family="sans-serif">JS</text>
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">Node.js</span>
+                                    </button>
 
-                            <!-- 6. Tailwind CSS -->
-                            <button type="button" data-skill="Tailwind CSS"
-                                data-desc="Utility-first CSS untuk membangun desain modern, konsisten, dan responsif di berbagai ukuran layar."
-                                data-filter="Tailwind"
-                                class="tech-item flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-xl border border-transparent hover:border-sky-200 hover:bg-sky-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group text-center cursor-pointer">
-                                <div
-                                    class="tech-icon w-12 h-12 rounded-xl bg-sky-50 flex items-center justify-center p-2 mb-2 group-hover:-translate-y-2 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-200">
-                                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#06B6D4">
-                                        <path
-                                            d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C13.38 10.85 14.52 12 17 12c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.62 7.15 14.48 6 12 6zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C8.38 16.85 9.52 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.62 13.15 9.48 12 7 12z" />
-                                    </svg>
+                                    <button type="button" data-skill="React"
+                                        data-desc="Library JavaScript untuk membangun antarmuka pengguna (UI) interaktif berbasis komponen yang reusable."
+                                        data-filter="All"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-cyan-200 hover:bg-cyan-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-cyan-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#06B6D4"
+                                                stroke-width="1.5">
+                                                <circle cx="12" cy="12" r="2" fill="#06B6D4"
+                                                    stroke="none" />
+                                                <ellipse cx="12" cy="12" rx="10"
+                                                    ry="4" />
+                                                <ellipse cx="12" cy="12" rx="10" ry="4"
+                                                    transform="rotate(60 12 12)" />
+                                                <ellipse cx="12" cy="12" rx="10" ry="4"
+                                                    transform="rotate(120 12 12)" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">React</span>
+                                    </button>
                                 </div>
-                                <span
-                                    class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 group-hover:translate-y-0.5 transition-all duration-200">Tailwind
-                                    CSS</span>
-                            </button>
 
-                            <!-- 7. Git -->
-                            <button type="button" data-skill="Git"
-                                data-desc="Version control untuk mengelola riwayat perubahan kode, branching fitur, dan kolaborasi repositori."
-                                data-filter="All"
-                                class="tech-item flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-xl border border-transparent hover:border-orange-200 hover:bg-orange-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group text-center cursor-pointer">
-                                <div
-                                    class="tech-icon w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center p-2 mb-2 group-hover:-translate-y-2 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-200">
-                                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#F05032">
-                                        <path
-                                            d="M21.7 11.3l-9-9c-.4-.4-1-.4-1.4 0L9.9 3.7l2.3 2.3c.4-.1.9 0 1.2.3.4.4.5 1 .3 1.5l2.2 2.2c.5-.2 1.1-.1 1.5.3.6.6.6 1.5 0 2.1-.6.6-1.5.6-2.1 0-.4-.4-.5-1-.3-1.5L12.9 8.7v4.8c.2.1.3.3.4.5.6.6.6 1.5 0 2.1-.6.6-1.5.6-2.1 0-.6-.6-.6-1.5 0-2.1.2-.2.4-.4.7-.5V8.6c-.3-.1-.5-.3-.7-.5-.4-.4-.5-1-.3-1.5L8.5 4.3 2.3 10.5c-.4.4-.4 1 0 1.4l9 9c.4.4 1 .4 1.4 0l9-9c.4-.4.4-1 0-1.4z" />
-                                    </svg>
-                                </div>
-                                <span
-                                    class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 group-hover:translate-y-0.5 transition-all duration-200">Git</span>
-                            </button>
+                                <!-- Set B (Duplikat untuk loop mulus) -->
+                                <div class="flex items-center gap-3 shrink-0" aria-hidden="true">
+                                    <button type="button" tabindex="-1" data-skill="Laravel"
+                                        data-desc="Framework utama untuk membangun aplikasi web terstruktur, REST API, dan sistem informasi akademik/instansi."
+                                        data-filter="Laravel"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-red-200 hover:bg-red-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#FF2D20"
+                                                stroke-width="1.8" stroke-linejoin="round">
+                                                <path d="M3 7l6-3.5 6 3.5v7L9 17.5 3 14V7z" />
+                                                <path d="M9 10.5l6-3.5 6 3.5v7l-6 3.5-6-3.5v-7z" />
+                                                <path d="M9 10.5v7M15 14l6-3.5" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">Laravel</span>
+                                    </button>
 
-                            <!-- 8. VS Code -->
-                            <button type="button" data-skill="VS Code"
-                                data-desc="Editor kode utama dengan ekstensi produktivitas, debugging, dan terminal terintegrasi."
-                                data-filter="All"
-                                class="tech-item flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-xl border border-transparent hover:border-blue-200 hover:bg-blue-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group text-center cursor-pointer">
-                                <div
-                                    class="tech-icon w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center p-2 mb-2 group-hover:-translate-y-2 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-200">
-                                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="#007ACC">
-                                        <path
-                                            d="M17.2 2.4l4.3 2.1v15l-4.3 2.1L7.6 12l9.6-9.6zm0 4.3L12.1 12l5.1 5.3V6.7zM6.1 10.5l-3.6 2.8 3.6 2.8v-5.6z" />
-                                    </svg>
+                                    <button type="button" tabindex="-1" data-skill="PHP"
+                                        data-desc="Bahasa server-side untuk logika bisnis, autentikasi, pemrosesan form, dan integrasi database."
+                                        data-filter="Laravel"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-indigo-200 hover:bg-indigo-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#777BB4">
+                                                <ellipse cx="12" cy="12" rx="10.5"
+                                                    ry="6.2" />
+                                                <text x="12" y="14.4" text-anchor="middle" fill="#FFFFFF"
+                                                    font-size="7.2" font-weight="800" font-family="sans-serif"
+                                                    letter-spacing="0.4">PHP</text>
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">PHP</span>
+                                    </button>
+
+                                    <button type="button" tabindex="-1" data-skill="MySQL"
+                                        data-desc="Database relasional untuk perancangan skema data, relasi tabel, indexing, dan laporan terstruktur."
+                                        data-filter="Laravel"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-sky-200 hover:bg-sky-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-sky-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#00758F"
+                                                stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                                <ellipse cx="12" cy="6" rx="7.5"
+                                                    ry="3" />
+                                                <path d="M4.5 6v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6" />
+                                                <path d="M4.5 12v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">MySQL</span>
+                                    </button>
+
+                                    <button type="button" tabindex="-1" data-skill="JavaScript"
+                                        data-desc="Interaktivitas antarmuka, validasi sisi klien, permintaan AJAX/API, dan manipulasi DOM responsif."
+                                        data-filter="All"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-yellow-200 hover:bg-yellow-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-yellow-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <div
+                                                class="w-5 h-5 bg-[#F7DF1E] rounded text-slate-900 font-extrabold text-[10px] flex items-center justify-center">
+                                                JS
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">JavaScript</span>
+                                    </button>
+
+                                    <button type="button" tabindex="-1" data-skill="Node.js"
+                                        data-desc="Runtime JavaScript di sisi server untuk membangun API cepat, layanan backend, dan tooling aplikasi modern."
+                                        data-filter="All"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-green-200 hover:bg-green-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#339933"
+                                                stroke-width="1.9" stroke-linejoin="round">
+                                                <path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4L12 2.5z" />
+                                                <text x="12" y="14.6" text-anchor="middle" fill="#339933"
+                                                    stroke="none" font-size="6.8" font-weight="800"
+                                                    font-family="sans-serif">JS</text>
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">Node.js</span>
+                                    </button>
+
+                                    <button type="button" tabindex="-1" data-skill="React"
+                                        data-desc="Library JavaScript untuk membangun antarmuka pengguna (UI) interaktif berbasis komponen yang reusable."
+                                        data-filter="All"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-cyan-200 hover:bg-cyan-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-cyan-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#06B6D4"
+                                                stroke-width="1.5">
+                                                <circle cx="12" cy="12" r="2" fill="#06B6D4"
+                                                    stroke="none" />
+                                                <ellipse cx="12" cy="12" rx="10"
+                                                    ry="4" />
+                                                <ellipse cx="12" cy="12" rx="10" ry="4"
+                                                    transform="rotate(60 12 12)" />
+                                                <ellipse cx="12" cy="12" rx="10" ry="4"
+                                                    transform="rotate(120 12 12)" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">React</span>
+                                    </button>
                                 </div>
-                                <span
-                                    class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 group-hover:translate-y-0.5 transition-all duration-200">VS
-                                    Code</span>
-                            </button>
+                            </div>
+
+                            <!-- Baris 2: Geser ke kanan (Bootstrap, Tailwind CSS, Git, VS Code, GitHub x2) -->
+                            <div class="stack-track-right gap-3">
+                                <!-- Set A -->
+                                <div class="flex items-center gap-3 shrink-0">
+                                    <button type="button" data-skill="Bootstrap"
+                                        data-desc="Komponen UI siap pakai dan layout grid untuk pengembangan dashboard serta aplikasi internal yang cepat."
+                                        data-filter="Bootstrap"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-purple-200 hover:bg-purple-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#7952B3">
+                                                <rect x="3" y="3" width="18" height="18" rx="4" />
+                                                <text x="12" y="15.5" text-anchor="middle" fill="#FFFFFF"
+                                                    font-size="11" font-weight="800"
+                                                    font-family="sans-serif">B</text>
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">Bootstrap</span>
+                                    </button>
+
+                                    <button type="button" data-skill="Tailwind CSS"
+                                        data-desc="Utility-first CSS untuk membangun desain modern, konsisten, dan responsif di berbagai ukuran layar."
+                                        data-filter="Tailwind"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-sky-200 hover:bg-sky-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-sky-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#06B6D4">
+                                                <path
+                                                    d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C13.38 10.85 14.52 12 17 12c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.62 7.15 14.48 6 12 6zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C8.38 16.85 9.52 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.62 13.15 9.48 12 7 12z" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">Tailwind
+                                            CSS</span>
+                                    </button>
+
+                                    <button type="button" data-skill="Git"
+                                        data-desc="Version control untuk mengelola riwayat perubahan kode, branching fitur, dan kolaborasi repositori."
+                                        data-filter="All"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-orange-200 hover:bg-orange-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#F05032">
+                                                <path
+                                                    d="M21.7 11.3l-9-9c-.4-.4-1-.4-1.4 0L9.9 3.7l2.3 2.3c.4-.1.9 0 1.2.3.4.4.5 1 .3 1.5l2.2 2.2c.5-.2 1.1-.1 1.5.3.6.6.6 1.5 0 2.1-.6.6-1.5.6-2.1 0-.4-.4-.5-1-.3-1.5L12.9 8.7v4.8c.2.1.3.3.4.5.6.6.6 1.5 0 2.1-.6.6-1.5.6-2.1 0-.6-.6-.6-1.5 0-2.1.2-.2.4-.4.7-.5V8.6c-.3-.1-.5-.3-.7-.5-.4-.4-.5-1-.3-1.5L8.5 4.3 2.3 10.5c-.4.4-.4 1 0 1.4l9 9c.4.4 1 .4 1.4 0l9-9c.4-.4.4-1 0-1.4z" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">Git</span>
+                                    </button>
+
+                                    <button type="button" data-skill="VS Code"
+                                        data-desc="Editor kode utama dengan ekstensi produktivitas, debugging, dan terminal terintegrasi."
+                                        data-filter="All"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-blue-200 hover:bg-blue-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#007ACC">
+                                                <path
+                                                    d="M17.2 2.4l4.3 2.1v15l-4.3 2.1L7.6 12l9.6-9.6zm0 4.3L12.1 12l5.1 5.3V6.7zM6.1 10.5l-3.6 2.8 3.6 2.8v-5.6z" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">VS
+                                            Code</span>
+                                    </button>
+
+                                    <button type="button" data-skill="GitHub"
+                                        data-desc="Platform kolaborasi dan hosting repositori Git untuk mengelola source code, pull request, dan dokumentasi proyek."
+                                        data-filter="All"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-100/70 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5 fill-slate-900" viewBox="0 0 24 24">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">GitHub</span>
+                                    </button>
+                                </div>
+
+                                <!-- Set B (Duplikat untuk loop mulus) -->
+                                <div class="flex items-center gap-3 shrink-0" aria-hidden="true">
+                                    <button type="button" tabindex="-1" data-skill="Bootstrap"
+                                        data-desc="Komponen UI siap pakai dan layout grid untuk pengembangan dashboard serta aplikasi internal yang cepat."
+                                        data-filter="Bootstrap"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-purple-200 hover:bg-purple-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#7952B3">
+                                                <rect x="3" y="3" width="18" height="18" rx="4" />
+                                                <text x="12" y="15.5" text-anchor="middle" fill="#FFFFFF"
+                                                    font-size="11" font-weight="800"
+                                                    font-family="sans-serif">B</text>
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">Bootstrap</span>
+                                    </button>
+
+                                    <button type="button" tabindex="-1" data-skill="Tailwind CSS"
+                                        data-desc="Utility-first CSS untuk membangun desain modern, konsisten, dan responsif di berbagai ukuran layar."
+                                        data-filter="Tailwind"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-sky-200 hover:bg-sky-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-sky-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#06B6D4">
+                                                <path
+                                                    d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C13.38 10.85 14.52 12 17 12c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.62 7.15 14.48 6 12 6zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C8.38 16.85 9.52 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.62 13.15 9.48 12 7 12z" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">Tailwind
+                                            CSS</span>
+                                    </button>
+
+                                    <button type="button" tabindex="-1" data-skill="Git"
+                                        data-desc="Version control untuk mengelola riwayat perubahan kode, branching fitur, dan kolaborasi repositori."
+                                        data-filter="All"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-orange-200 hover:bg-orange-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#F05032">
+                                                <path
+                                                    d="M21.7 11.3l-9-9c-.4-.4-1-.4-1.4 0L9.9 3.7l2.3 2.3c.4-.1.9 0 1.2.3.4.4.5 1 .3 1.5l2.2 2.2c.5-.2 1.1-.1 1.5.3.6.6.6 1.5 0 2.1-.6.6-1.5.6-2.1 0-.4-.4-.5-1-.3-1.5L12.9 8.7v4.8c.2.1.3.3.4.5.6.6.6 1.5 0 2.1-.6.6-1.5.6-2.1 0-.6-.6-.6-1.5 0-2.1.2-.2.4-.4.7-.5V8.6c-.3-.1-.5-.3-.7-.5-.4-.4-.5-1-.3-1.5L8.5 4.3 2.3 10.5c-.4.4-.4 1 0 1.4l9 9c.4.4 1 .4 1.4 0l9-9c.4-.4.4-1 0-1.4z" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">Git</span>
+                                    </button>
+
+                                    <button type="button" tabindex="-1" data-skill="VS Code"
+                                        data-desc="Editor kode utama dengan ekstensi produktivitas, debugging, dan terminal terintegrasi."
+                                        data-filter="All"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-blue-200 hover:bg-blue-50/40 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#007ACC">
+                                                <path
+                                                    d="M17.2 2.4l4.3 2.1v15l-4.3 2.1L7.6 12l9.6-9.6zm0 4.3L12.1 12l5.1 5.3V6.7zM6.1 10.5l-3.6 2.8 3.6 2.8v-5.6z" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">VS
+                                            Code</span>
+                                    </button>
+
+                                    <button type="button" tabindex="-1" data-skill="GitHub"
+                                        data-desc="Platform kolaborasi dan hosting repositori Git untuk mengelola source code, pull request, dan dokumentasi proyek."
+                                        data-filter="All"
+                                        class="tech-item inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-100/70 active:scale-95 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all duration-200 group cursor-pointer shrink-0">
+                                        <div
+                                            class="tech-icon w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center p-1.5 group-hover:scale-110 transition-transform duration-200">
+                                            <svg class="w-5 h-5 fill-slate-900" viewBox="0 0 24 24">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                                            </svg>
+                                        </div>
+                                        <span
+                                            class="text-xs font-semibold text-slate-700 group-hover:text-slate-900 whitespace-nowrap">GitHub</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Panel Detail Skill Saat Diklik -->
@@ -563,7 +1008,7 @@
     </section>
 
     <!-- 4. Featured Projects / Proyek Unggulan (Background Netral/Slate) -->
-    <section id="projects" class="bg-slate-50 py-16 lg:py-24 border-b border-slate-200/70">
+    <section id="projects" data-reveal="up" class="bg-slate-50 py-16 lg:py-24 border-b border-slate-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Section Header -->
             <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
@@ -615,7 +1060,7 @@
                 </div>
             </div>
 
-            <!-- Responsive Cards Grid: menyesuaikan jumlah proyek yang tampil -->
+            <!-- Responsive Cards Grid -->
             <div id="projectsGrid" class="grid grid-cols-1 gap-6">
                 <!-- Card 1: SINOPSIS OSIS SMKNAA -->
                 <div data-tags="Laravel MySQL Bootstrap Edukasi"
@@ -632,7 +1077,7 @@
                                 Sistem Pengelola Data OSIS SMKNAA
                             </h3>
                             <p class="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-2">
-                                Sistem informasi untuk mengelola Data OSIS SMK Nurul Abrpr Al - Robbaniyin.
+                                Sistem informasi untuk mengelola Data OSIS SMK Nurul Abror Al - Robbaniyin.
                             </p>
                             <div class="flex flex-wrap gap-1.5 mb-5">
                                 <span
@@ -648,7 +1093,7 @@
 
                         <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
                             <button type="button" data-title="Sistem Pengelola Data OSIS SMKNAA"
-                                data-desc="Sistem informasi untuk mengelola pendaftaran, penempatan kelompok, logbook, dan evaluasi kegiatan Kuliah Kerja Nyata mahasiswa."
+                                data-desc="Sistem informasi untuk mengelola data pengurus OSIS, monitoring kegiatan, penyimpanan berkas, dan evaluasi kegiatan OSIS."
                                 data-img="{{ asset('assets/images/project-sinopsis.png') }}"
                                 class="btn-demo flex-1 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold py-2 px-3 rounded-lg text-center transition-colors cursor-pointer">
                                 Lihat Demo
@@ -686,7 +1131,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-7 items-start">
 
                 <!-- Kolom 1: Pengalaman Kerja -->
-                <div id="experience" class="space-y-6">
+                <div id="experience" data-reveal="left" class="space-y-6">
                     <div class="flex items-center gap-2">
                         <div
                             class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
@@ -717,7 +1162,7 @@
                 </div>
 
                 <!-- Kolom 2: Pendidikan & Sertifikasi -->
-                <div id="education" class="space-y-6">
+                <div id="education" data-reveal="up" class="space-y-6">
                     <div class="flex items-center gap-2">
                         <div
                             class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
@@ -749,13 +1194,13 @@
                             <span
                                 class="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-emerald-600 ring-4 ring-emerald-100"></span>
                             <h4 class="text-xs font-bold text-slate-900">SMK Nurul Abror Al Robbaniyin</h4>
-                            <p class="text-xs text-slate-600 mt-0.5">RPL (Rekayasa Program Lunak)</p>
+                            <p class="text-xs text-slate-600 mt-0.5">RPL (Rekayasa Perangkat Lunak)</p>
                             <span class="block text-[11px] text-slate-400 mt-0.5">2025 – Sekarang</span>
                         </div>
                     </div>
 
                     <div class="pt-2">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Sertifikasi &amp;
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Prestasi &amp;
                             Pelatihan</h4>
                         <ul class="space-y-2.5">
                             <li class="flex items-center gap-2 text-xs text-slate-700">
@@ -764,7 +1209,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                                         d="M5 13l4 4L19 7" />
                                 </svg>
-                                <span>Laravel Developer</span>
+                                <span>Juara 2 LKS Tingkat Kabupaten Banyuwangi 2026</span>
                             </li>
                         </ul>
                     </div>
@@ -777,7 +1222,7 @@
                 </div>
 
                 <!-- Kolom 3: Skills -->
-                <div id="skills" class="space-y-5">
+                <div id="skills" data-reveal="right" class="space-y-5">
                     <div class="flex items-center gap-2">
                         <div
                             class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
@@ -811,7 +1256,7 @@
                 </div>
 
                 <!-- Kolom 4: Notes -->
-                <div id="notes" class="space-y-4">
+                <div id="notes" data-reveal="zoom" class="space-y-4">
                     <div class="flex items-center gap-2">
                         <div
                             class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
@@ -860,7 +1305,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="bg-slate-50/80 py-16 border-b border-slate-200/80">
+    <section id="contact" data-reveal="up" class="bg-slate-50/80 py-16 border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
@@ -1090,7 +1535,7 @@
                         </span>
                     </div>
 
-                    <!-- Panel 1: Quote (Read-only dari Admin + Salin) -->
+                    <!-- Panel 1: Quote -->
                     <div id="panel-quote" class="footer-panel space-y-2.5 text-center">
                         <p id="footerQuoteText"
                             class="text-xs sm:text-sm italic text-emerald-100/85 leading-relaxed min-h-[2.5rem] flex items-center justify-center">
@@ -1474,25 +1919,30 @@
             const heroImg = document.getElementById('heroAvatarImg');
             const heroAura = document.getElementById('heroPhotoAura');
             const heroLabel = document.getElementById('heroMotionLabel');
+            const heroGlow = document.getElementById('heroCursorGlow');
+            const heroScan = document.getElementById('heroScanOverlay');
 
             if (heroStage && heroImg) {
                 const modes = [{
-                        key: 'float',
-                        text: 'Gerak Santai · Klik',
-                        tiltFactor: 6,
-                        scale: 1.025
+                        key: 'scan',
+                        text: 'HUD Scan · Klik',
+                        tiltFactor: 7,
+                        scale: 1.03,
+                        scanVisible: true
                     },
                     {
-                        key: 'dynamic',
-                        text: 'Gerak Dinamis · Klik',
-                        tiltFactor: 11,
-                        scale: 1.05
+                        key: 'pulse',
+                        text: 'Holo Pulse · Klik',
+                        tiltFactor: 13,
+                        scale: 1.055,
+                        scanVisible: true
                     },
                     {
                         key: 'static',
-                        text: 'Mode Diam · Klik',
+                        text: 'Stabil · Klik',
                         tiltFactor: 0,
-                        scale: 1
+                        scale: 1,
+                        scanVisible: false
                     }
                 ];
                 let modeIndex = 0;
@@ -1501,10 +1951,18 @@
                     const mode = modes[modeIndex];
                     if (heroLabel) heroLabel.textContent = mode.text;
                     heroStage.classList.toggle('hero-float-active', mode.key !== 'static');
+
                     if (heroAura) {
                         heroAura.classList.toggle('hero-aura-active', mode.key !== 'static');
+                        heroAura.classList.toggle('bg-emerald-400/30', mode.key === 'pulse');
+                        heroAura.classList.toggle('bg-emerald-500/20', mode.key !== 'pulse');
                         heroAura.style.transform = '';
                     }
+
+                    if (heroScan) {
+                        heroScan.classList.toggle('hidden', !mode.scanVisible);
+                    }
+
                     heroImg.style.transitionDuration = '250ms';
                     heroImg.style.transform = '';
                 };
@@ -1512,6 +1970,10 @@
                 const cycleMode = () => {
                     modeIndex = (modeIndex + 1) % modes.length;
                     applyModeStyle();
+
+                    heroImg.classList.remove('hero-holo-flash');
+                    void heroImg.offsetWidth;
+                    heroImg.classList.add('hero-holo-flash');
 
                     heroStage.animate([{
                             transform: 'scale(0.98)'
@@ -1536,9 +1998,19 @@
                 heroStage.addEventListener('mousemove', (e) => {
                     if (window.innerWidth < 1024) return;
                     const mode = modes[modeIndex];
+                    const rect = heroStage.getBoundingClientRect();
+                    const px = Math.max(0, Math.min(100, (((e.clientX - rect.left) / rect.width) * 100)))
+                        .toFixed(1);
+                    const py = Math.max(0, Math.min(100, (((e.clientY - rect.top) / rect.height) * 100)))
+                        .toFixed(1);
+
+                    if (heroGlow) {
+                        heroGlow.style.background =
+                            `radial-gradient(circle at ${px}% ${py}%, rgba(52, 211, 153, 0.25), transparent 62%)`;
+                    }
+
                     if (mode.tiltFactor === 0) return;
 
-                    const rect = heroStage.getBoundingClientRect();
                     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
                     const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
                     const rx = (-ny * mode.tiltFactor).toFixed(2);
@@ -1548,8 +2020,8 @@
                         `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${mode.scale})`;
 
                     if (heroAura) {
-                        const ax = (nx * 18).toFixed(1);
-                        const ay = (ny * 14).toFixed(1);
+                        const ax = (nx * 20).toFixed(1);
+                        const ay = (ny * 16).toFixed(1);
                         heroAura.style.transform = `translate3d(${ax}px, ${ay}px, 0)`;
                     }
                 });
@@ -1559,6 +2031,10 @@
                     heroImg.style.transform = '';
                     if (heroAura) {
                         heroAura.style.transform = '';
+                    }
+                    if (heroGlow) {
+                        heroGlow.style.background =
+                            'radial-gradient(circle at 50% 35%, rgba(52, 211, 153, 0.22), transparent 62%)';
                     }
                 });
 
@@ -1671,7 +2147,7 @@
                     el.classList.remove('is-selected', 'ring-2', 'ring-emerald-500',
                         'bg-emerald-50/50');
                 });
-                if (badge) badge.textContent = '8 Tools';
+                if (badge) badge.textContent = '11 Tools';
                 if (detailBox) detailBox.classList.add('hidden');
             }
 
@@ -1738,6 +2214,98 @@
                 );
 
                 sections.forEach((sec) => observer.observe(sec));
+            }
+
+            // 4. Section Scroll Reveal (variasi per section, muncul sekali)
+            const revealTargets = document.querySelectorAll(
+                '#about, #projects, #experience, #education, #skills, #notes, #contact'
+            );
+
+            if (revealTargets.length && 'IntersectionObserver' in window) {
+                revealTargets.forEach((el) => {
+                    if (!el.hasAttribute('data-reveal')) {
+                        el.setAttribute('data-reveal', 'up');
+                    }
+                    el.classList.add('section-reveal');
+                });
+
+                const revealObserver = new IntersectionObserver(
+                    (entries, obs) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                obs.unobserve(entry.target);
+                            }
+                        });
+                    }, {
+                        rootMargin: '0px 0px -2% 0px',
+                        threshold: 0.02
+                    }
+                );
+
+                revealTargets.forEach((el) => revealObserver.observe(el));
+            } else {
+                revealTargets.forEach((el) => el.classList.add('is-visible'));
+            }
+
+            // 5. Welcome Toast 5 Detik
+            const welcomeToast = document.getElementById('welcomeToast');
+            const welcomeBar = document.getElementById('welcomeToastBar');
+            const closeWelcomeBtn = document.getElementById('closeWelcomeToast');
+
+            if (welcomeToast) {
+                const DURATION = 5000;
+                let remaining = DURATION;
+                let lastStart = null;
+                let hideTimer = null;
+                let dismissed = false;
+
+                const hideToast = () => {
+                    if (dismissed) return;
+                    dismissed = true;
+                    clearTimeout(hideTimer);
+                    welcomeToast.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                    welcomeToast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                    setTimeout(() => {
+                        welcomeToast.classList.add('hidden');
+                    }, 500);
+                };
+
+                const startTimer = () => {
+                    if (dismissed || remaining <= 0) return;
+                    lastStart = performance.now();
+                    if (welcomeBar) {
+                        welcomeBar.style.transition = `width ${remaining}ms linear`;
+                        requestAnimationFrame(() => {
+                            welcomeBar.style.width = '0%';
+                        });
+                    }
+                    hideTimer = setTimeout(hideToast, remaining);
+                };
+
+                const pauseTimer = () => {
+                    if (dismissed || lastStart === null) return;
+                    clearTimeout(hideTimer);
+                    const elapsed = performance.now() - lastStart;
+                    remaining = Math.max(0, remaining - elapsed);
+                    if (welcomeBar) {
+                        const computedWidth = getComputedStyle(welcomeBar).width;
+                        welcomeBar.style.transition = 'none';
+                        welcomeBar.style.width = computedWidth;
+                    }
+                };
+
+                requestAnimationFrame(() => {
+                    welcomeToast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                    welcomeToast.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                    startTimer();
+                });
+
+                welcomeToast.addEventListener('mouseenter', pauseTimer);
+                welcomeToast.addEventListener('mouseleave', startTimer);
+                if (closeWelcomeBtn) {
+                    closeWelcomeBtn.addEventListener('click', hideToast);
+                }
             }
         });
     </script>
